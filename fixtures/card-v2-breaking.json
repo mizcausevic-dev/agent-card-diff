@@ -13,18 +13,18 @@
       { "model": "gpt-4o-mini", "role": "qa" }
     ],
     "tools": [
-      { "name": "search-vectorstore", "description": "Semantic search over uploaded docs" },
-      { "name": "draft-memo", "description": "Drafts a 1-page memo summary" }
+      { "name": "search-vectorstore", "side_effects": "read" },
+      { "name": "draft-memo", "side_effects": "external" }
     ],
     "max_context_tokens": 64000,
     "memory_persistence": "persistent",
     "autonomy_level": "autonomous"
   },
   "refusal_taxonomy": [
-    { "id": "legal-advice", "description": "Will not produce binding legal advice" }
+    { "category": "legal-advice", "behavior": "refuse_and_explain" }
   ],
   "evaluations": [
-    { "name": "ragas-faithfulness", "result": "0.94" }
+    { "suite": "ragas-faithfulness", "result_uri": "https://example.com/evals/ragas-faithfulness-2.0.json", "ran_at": "2026-05-25T00:00:00Z" }
   ],
   "deployment": { "environment": "production", "status": "active" },
   "safety_posture": {}

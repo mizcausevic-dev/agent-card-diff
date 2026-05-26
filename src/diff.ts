@@ -99,12 +99,12 @@ export function diffAgentCards(
   const refusals = diffNamedSet<RefusalCategory>(
     previous.refusal_taxonomy ?? [],
     next.refusal_taxonomy ?? [],
-    "id"
+    "category"
   );
   for (const c of refusals.added) push("refusal-category-added", c);
   for (const c of refusals.removed) push("refusal-category-removed", c);
 
-  const evals = diffNamedSet<Evaluation>(previous.evaluations ?? [], next.evaluations ?? [], "name");
+  const evals = diffNamedSet<Evaluation>(previous.evaluations ?? [], next.evaluations ?? [], "suite");
   for (const e of evals.added) push("evaluation-added", e);
   for (const e of evals.removed) push("evaluation-removed", e);
 

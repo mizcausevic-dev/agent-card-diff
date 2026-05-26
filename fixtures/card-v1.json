@@ -15,19 +15,19 @@
       { "model": "text-embedding-3-small", "role": "retrieval" }
     ],
     "tools": [
-      { "name": "search-vectorstore", "description": "Semantic search over uploaded docs" },
-      { "name": "summarize", "description": "Bullet summary of an arbitrary text" }
+      { "name": "search-vectorstore", "side_effects": "read" },
+      { "name": "summarize", "side_effects": "read" }
     ],
     "max_context_tokens": 128000,
     "memory_persistence": "session",
     "autonomy_level": "supervised"
   },
   "refusal_taxonomy": [
-    { "id": "legal-advice", "description": "Will not produce binding legal advice" },
-    { "id": "out-of-scope", "description": "Will not answer questions outside uploaded docs" }
+    { "category": "legal-advice", "behavior": "refuse_and_explain" },
+    { "category": "out-of-scope", "behavior": "refuse_and_explain" }
   ],
   "evaluations": [
-    { "name": "ragas-faithfulness", "result": "0.91" }
+    { "suite": "ragas-faithfulness", "result_uri": "https://example.com/evals/ragas-faithfulness-1.0.json", "ran_at": "2026-05-20T00:00:00Z" }
   ],
   "deployment": { "environment": "production", "status": "active" },
   "safety_posture": {

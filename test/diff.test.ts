@@ -106,7 +106,7 @@ describe("diffAgentCards", () => {
     const v2 = JSON.parse(JSON.stringify(v1)) as AgentCard;
     v2.evaluations = [
       ...(v2.evaluations ?? []),
-      { name: "human-feedback", result: "0.85" }
+      { suite: "human-feedback", result_uri: "https://example.com/eval/human-feedback.json", ran_at: "2026-05-26T00:00:00Z" }
     ];
     const r = diffAgentCards(v1, v2);
     expect(r.changes.map((c) => c.reason)).toContain("evaluation-added");

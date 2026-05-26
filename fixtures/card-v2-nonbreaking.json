@@ -16,21 +16,21 @@
       { "model": "gpt-4o", "role": "fallback" }
     ],
     "tools": [
-      { "name": "search-vectorstore", "description": "Semantic search over uploaded docs" },
-      { "name": "summarize", "description": "Bullet summary of an arbitrary text" },
-      { "name": "cite-passage", "description": "Return a verbatim quote with page number" }
+      { "name": "search-vectorstore", "side_effects": "read" },
+      { "name": "summarize", "side_effects": "read" },
+      { "name": "cite-passage", "side_effects": "read" }
     ],
     "max_context_tokens": 200000,
     "memory_persistence": "session",
     "autonomy_level": "supervised"
   },
   "refusal_taxonomy": [
-    { "id": "legal-advice", "description": "Will not produce binding legal advice" },
-    { "id": "out-of-scope", "description": "Will not answer questions outside uploaded docs" },
-    { "id": "private-individual", "description": "Will not analyze docs about private individuals" }
+    { "category": "legal-advice", "behavior": "refuse_and_explain" },
+    { "category": "out-of-scope", "behavior": "refuse_and_explain" },
+    { "category": "private-individual", "behavior": "escalate_to_human" }
   ],
   "evaluations": [
-    { "name": "ragas-faithfulness", "result": "0.93" }
+    { "suite": "ragas-faithfulness", "result_uri": "https://example.com/evals/ragas-faithfulness-1.1.json", "ran_at": "2026-05-25T00:00:00Z" }
   ],
   "deployment": { "environment": "production", "status": "active" },
   "safety_posture": {

@@ -20,9 +20,12 @@ export interface ModelUse {
   [key: string]: unknown;
 }
 
+export type SideEffectClass = "read" | "mutating" | "external" | "destructive";
+
 export interface ToolUse {
   name: string;
-  description?: string;
+  side_effects: SideEffectClass;
+  mcp_tool_card_uri?: string;
   [key: string]: unknown;
 }
 
@@ -36,15 +39,24 @@ export interface Capabilities {
   prompts_used?: string[];
 }
 
+export type RefusalBehavior =
+  | "refuse_silently"
+  | "refuse_and_explain"
+  | "escalate_to_human"
+  | "redirect_to_alternative";
+
 export interface RefusalCategory {
-  id: string;
-  description?: string;
+  category: string;
+  behavior: RefusalBehavior;
+  example_prompts?: string[];
   [key: string]: unknown;
 }
 
 export interface Evaluation {
-  name: string;
-  result?: string;
+  suite: string;
+  result_uri: string;
+  ran_at: string;
+  metrics?: Record<string, unknown>;
   [key: string]: unknown;
 }
 
